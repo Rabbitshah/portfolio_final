@@ -15,7 +15,7 @@ import { cx } from "@/lib/cx";
 const emptyValues = { name: "", email: "", message: "" };
 
 const inputClasses =
-  "block min-h-11 w-full rounded-xl border bg-card px-4 py-3 text-base text-ink";
+  "block min-h-11 w-full rounded-[6px] border bg-card px-4 py-3 text-base text-ink";
 
 export function ContactForm({
   copy,
@@ -74,7 +74,10 @@ export function ContactForm({
     };
     return (
       <div>
-        <label htmlFor={id} className="mb-2 block font-medium">
+        <label
+          htmlFor={id}
+          className="mb-2 block font-mono text-sm font-medium"
+        >
           {label}
         </label>
         {name === "message" ? (

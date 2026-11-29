@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/interactive/ContactForm";
+import { ThemeToggle } from "@/components/interactive/ThemeToggle";
 import { contactCopy, site } from "@/lib/content";
 import { personJsonLd, serializeJsonLd } from "@/lib/seo";
 
@@ -13,7 +14,10 @@ export default function Home() {
         }}
       />
       <main id="top" className="mx-auto max-w-[688px] px-6 py-16">
-        <h1 className="mb-10 font-serif text-5xl">{site.name}</h1>
+        <header className="mb-10 flex items-center justify-between gap-4 border-b border-line pb-6">
+          <h1 className="text-5xl font-bold tracking-tight">{site.name}</h1>
+          <ThemeToggle />
+        </header>
         <section id="contact" aria-label="Contact">
           <ContactForm copy={contactCopy} email={site.contact.email} />
         </section>
