@@ -21,8 +21,7 @@ const base =
   "group inline-flex min-h-12 max-w-full cursor-pointer items-center gap-2.5 rounded-[6px] border px-6 font-medium [overflow-wrap:anywhere] transition-colors max-[380px]:px-[18px]";
 
 const variants = {
-  primary:
-    "border-transparent bg-accent text-accent-ink hover:border-ink",
+  primary: "border-transparent bg-accent text-accent-ink hover:border-ink",
   ghost: "border-muted hover:border-ink hover:bg-ink hover:text-bg",
 };
 
