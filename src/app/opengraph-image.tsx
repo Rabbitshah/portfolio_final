@@ -8,13 +8,13 @@ export const alt = "Maanav Shah, Full-stack engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// The light Understory tokens from globals.css. CSS variables do not exist inside next/og.
+// The Day tokens from globals.css. CSS variables do not exist inside next/og.
+// Orange is a fill only (the bar): never text on this light background.
 const colors = {
-  bg: "#F1EEE3",
-  ink: "#141A14",
-  muted: "#4F5A52",
-  accent: "#2F7A4B",
-  accentText: "#1F5C4A",
+  bg: "#F5F3EE",
+  ink: "#111317",
+  muted: "#5A5F69",
+  accent: "#FF5A1F",
 };
 
 // next/og reads ttf, otf and woff (not woff2, which next/font uses), so the fonts come from
@@ -31,32 +31,18 @@ async function loadFont(pkg: string, file: string): Promise<Buffer | null> {
 
 export default async function Image() {
   const content = ogContent(site);
-  const [serif, serifItalic, sans] = await Promise.all([
-    loadFont("instrument-serif", "instrument-serif-latin-400-normal.woff"),
-    loadFont("instrument-serif", "instrument-serif-latin-400-italic.woff"),
-    loadFont("hanken-grotesk", "hanken-grotesk-latin-500-normal.woff"),
-  ]);
-
-  const fonts = [
-    serif && {
-      name: "Instrument Serif",
-      data: serif,
-      style: "normal" as const,
-      weight: 400 as const,
-    },
-    serifItalic && {
-      name: "Instrument Serif",
-      data: serifItalic,
-      style: "italic" as const,
-      weight: 400 as const,
-    },
-    sans && {
-      name: "Hanken Grotesk",
-      data: sans,
-      style: "normal" as const,
-      weight: 500 as const,
-    },
-  ].filter((font): font is NonNullable<typeof font> => Boolean(font));
+  const weights = [500, 700] as const;
+  const files = await Promise.all(
+    weights.map((weight) =>
+      loadFont("space-grotesk", `space-grotesk-latin-${weight}-normal.woff`),
+    ),
+  );
+  const fonts = weights.flatMap((weight, index) => {
+    const data = files[index];
+    return data
+      ? [{ name: "Space Grotesk", data, style: "normal" as const, weight }]
+      : [];
+  });
 
   return new ImageResponse(
     <div
@@ -68,42 +54,30 @@ export default async function Image() {
         justifyContent: "space-between",
         background: colors.bg,
         color: colors.ink,
+        fontFamily: "Space Grotesk",
+        fontWeight: 500,
         padding: 72,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          fontFamily: "Hanken Grotesk",
-          fontWeight: 500,
-          fontSize: 36,
-          color: colors.muted,
-        }}
-      >
+      <div style={{ display: "flex", fontSize: 36, color: colors.muted }}>
         {content.name}
       </div>
       <div
         style={{
           display: "flex",
-          flexWrap: "wrap",
-          fontFamily: "Instrument Serif",
-          fontSize: 104,
-          lineHeight: 1.04,
+          fontWeight: 700,
+          fontSize: 80,
+          lineHeight: 1.1,
           letterSpacing: -2,
         }}
       >
         {content.headline}
       </div>
-      <div
-        style={{
-          display: "flex",
-          fontFamily: "Hanken Grotesk",
-          fontWeight: 500,
-          fontSize: 34,
-          color: colors.accent,
-        }}
-      >
-        {content.role}
+      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+        <div style={{ width: 160, height: 12, background: colors.accent }} />
+        <div style={{ display: "flex", fontSize: 34, color: colors.muted }}>
+          {content.role}
+        </div>
       </div>
     </div>,
     { ...size, fonts },
