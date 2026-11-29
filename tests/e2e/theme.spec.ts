@@ -3,6 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const background = { light: "rgb(245, 243, 238)", dark: "rgb(11, 12, 15)" };
 
+const focusRing = { light: "rgb(184, 58, 10)", dark: "rgb(255, 122, 69)" };
+
 const toggle = (page: Page) =>
   page.getByRole("button", { name: "Toggle light and dark theme" });
 
@@ -18,6 +20,8 @@ for (const system of ["light", "dark"] as const) {
       await page.goto("/");
       const body = page.locator("body");
       await expect(body).toHaveCSS("background-color", background[system]);
+      await page.keyboard.press("Tab");
+      await expect(toggle(page)).toHaveCSS("outline-color", focusRing[system]);
 
       await toggle(page).click();
       await expect(body).toHaveCSS("background-color", background[chosen]);
