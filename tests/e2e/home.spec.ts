@@ -30,6 +30,15 @@ for (const [width, height] of viewports) {
   });
 }
 
+test.describe("JavaScript disabled", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("shows the h1", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toBeVisible();
+  });
+});
+
 test.describe("touch context at 390px", () => {
   test.use({
     viewport: { width: 390, height: 844 },
