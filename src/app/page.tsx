@@ -1,16 +1,8 @@
-import { marquee, site } from "@/lib/content";
-import { Marquee } from "@/components/primitives/Marquee";
-import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
-import { Faq } from "@/components/sections/Faq";
-import { Hero } from "@/components/sections/Hero";
-import { Highlights } from "@/components/sections/Highlights";
-import { Log } from "@/components/sections/Log";
-import { Research } from "@/components/sections/Research";
-import { Work } from "@/components/sections/Work";
+import { ContactForm } from "@/components/interactive/ContactForm";
+import { contactCopy, site } from "@/lib/content";
 import { personJsonLd, serializeJsonLd } from "@/lib/seo";
 
+// Placeholder while the Circuit design is built (docs/PLAN-3D-v2.md).
 export default function Home() {
   return (
     <>
@@ -20,20 +12,11 @@ export default function Home() {
           __html: serializeJsonLd(personJsonLd(site)),
         }}
       />
-      <main id="top">
-        <Hero />
-        <Marquee
-          label="Technologies I work with"
-          items={marquee.map((name) => ({ key: name, content: name }))}
-        />
-        <About />
-        <Work />
-        <Research />
-        <Highlights />
-        <Experience />
-        <Log />
-        <Faq />
-        <Contact />
+      <main id="top" className="mx-auto max-w-[688px] px-6 py-16">
+        <h1 className="mb-10 font-serif text-5xl">{site.name}</h1>
+        <section id="contact" aria-label="Contact">
+          <ContactForm copy={contactCopy} email={site.contact.email} />
+        </section>
       </main>
     </>
   );

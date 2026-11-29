@@ -1,7 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { faq } from "../../content/faq";
-import { visibleProjects } from "../../content/projects";
 
 // PLAN §11 viewport matrix.
 const viewports = [
@@ -31,92 +29,6 @@ for (const [width, height] of viewports) {
     expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
 }
-
-// Runs against the production build (where /_next/image does the optimizing).
-for (const width of [390, 1440]) {
-  test(`every project image loads at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const expected = visibleProjects.filter(
-      (project) => project.visual === "image",
-    ).length;
-    const images = page.locator("#work img");
-    await expect(images).toHaveCount(expected);
-
-    for (let index = 0; index < expected; index++) {
-      const image = images.nth(index);
-      const alt = await image.getAttribute("alt");
-      await image
-        .locator("xpath=ancestor::article[1]")
-        .scrollIntoViewIfNeeded();
-      await expect
-        .poll(
-          () =>
-            image.evaluate(
-              (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
-            ),
-          { message: `image did not load: ${alt}` },
-        )
-        .toBe(true);
-    }
-  });
-}
-
-test("the bar does not overlap the eyebrow or the h1 at the top of the page", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
-
-  const boxes = await page.evaluate(() => {
-    const rect = (el: Element | null | undefined) =>
-      el ? el.getBoundingClientRect().toJSON() : null;
-    // The brand link is a direct child of the bar.
-    const bar = document.querySelector(
-      'a[aria-label$="back to top"]',
-    )?.parentElement;
-    const h1 = document.querySelector("h1");
-    return {
-      bar: rect(bar),
-      eyebrow: rect(h1?.previousElementSibling),
-      h1: rect(h1),
-    };
-  });
-  expect(boxes.bar).not.toBeNull();
-  expect(boxes.eyebrow).not.toBeNull();
-  expect(boxes.h1).not.toBeNull();
-
-  type Box = { left: number; right: number; top: number; bottom: number };
-  const intersects = (a: Box, b: Box) =>
-    a.left < b.right &&
-    a.right > b.left &&
-    a.top < b.bottom &&
-    a.bottom > b.top;
-  expect(intersects(boxes.bar!, boxes.eyebrow!)).toBe(false);
-  expect(intersects(boxes.bar!, boxes.h1!)).toBe(false);
-});
-
-test.describe("JavaScript disabled", () => {
-  test.use({ javaScriptEnabled: false });
-
-  test("shows the h1, every project title and every FAQ question", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await expect(page.locator("h1")).toBeVisible();
-    for (const project of visibleProjects) {
-      await expect(
-        page.getByRole("heading", { name: project.title, exact: true }),
-      ).toBeVisible();
-    }
-    for (const item of faq) {
-      await expect(
-        page.getByRole("heading", { name: item.question, exact: true }),
-      ).toBeVisible();
-    }
-  });
-});
 
 test.describe("touch context at 390px", () => {
   test.use({
@@ -196,67 +108,3 @@ for (const colorScheme of ["light", "dark"] as const) {
     });
   }
 }
-
-test.describe("mobile menu at 390px", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
-
-  test("opens, changes the theme, and closes with Escape", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const dialog = page.getByRole("dialog", { name: "Site menu" });
-    await expect(dialog).toBeVisible();
-
-    await dialog
-      .getByRole("button", { name: "Toggle light and dark theme" })
-      .click();
-    await expect(page.locator("html")).toHaveAttribute(
-      "data-theme",
-      /light|dark/,
-    );
-
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-  });
-
-  test("moves focus into the dialog, locks page scroll, and returns focus on Escape", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const trigger = page.getByRole("button", { name: "Open menu" });
-    await trigger.click();
-    const dialog = page.getByRole("dialog", { name: "Site menu" });
-    await expect(dialog).toBeVisible();
-
-    // Focus is inside the dialog, on the first link.
-    await expect(dialog.getByRole("link", { name: /About/ })).toBeFocused();
-    expect(
-      await page.evaluate(() =>
-        document
-          .querySelector('[role="dialog"]')
-          ?.contains(document.activeElement),
-      ),
-    ).toBe(true);
-
-    // The page cannot scroll behind the open menu. The body is locked (this is what stops
-    // keyboard and touch scrolling), and a wheel over the sheet does not move the page.
-    const bodyOverflowY = () =>
-      page.evaluate(() => getComputedStyle(document.body).overflowY);
-    expect(await bodyOverflowY()).toBe("hidden");
-    await page.mouse.move(195, 400);
-    await page.mouse.wheel(0, 600);
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-
-    // Escape closes it and focus goes back to the menu button.
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(trigger).toBeFocused();
-    expect(await bodyOverflowY()).not.toBe("hidden");
-
-    // Scrolling works again, so the check above is not passing by accident.
-    await page.mouse.wheel(0, 600);
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(0);
-  });
-});
