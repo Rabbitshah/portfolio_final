@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/content";
-import { headlineWords } from "@/lib/headline";
 import { ogContent } from "@/lib/seo";
 
 export const alt = "Maanav Shah, Full-stack engineer";
@@ -93,18 +92,7 @@ export default async function Image() {
           letterSpacing: -2,
         }}
       >
-        {headlineWords(content.headline).map((entry, index) => (
-          <span
-            key={index}
-            style={{
-              marginRight: 26,
-              fontStyle: entry.emphasized ? "italic" : "normal",
-              color: entry.emphasized ? colors.accentText : colors.ink,
-            }}
-          >
-            {entry.word}
-          </span>
-        ))}
+        {content.headline}
       </div>
       <div
         style={{

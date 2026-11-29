@@ -20,21 +20,14 @@ export const experience: Experience[] = [
   {
     id: "praverse-sde",
     role: "Software Development Engineer",
-    org: "Praverse Tech Private Limited",
-    orgShort: "Praverse Tech",
+    org: "Praverse Tech",
     location: "Vadodara, India",
     type: "role",
     start: "2026-07",
     end: null,
-    summary:
-      "Software Development Engineer at Praverse Tech, working on backend, integrations, testing and deployment across products.",
-    // TODO(content): confirm wording with employer
-    bullets: [
-      "Build and maintain the backend for the company's products.",
-      "Handle the integrations that connect each product's parts and services.",
-      "Test releases and handle deployment.",
-      "Plan each project by breaking it into tasks and to-dos.",
-    ],
+    // Role only: no work details and no company projects (plan v2.3 section 3).
+    // TODO(content): confirm the role wording with the employer.
+    bullets: [],
   },
   {
     id: "nexgen-sde-intern",

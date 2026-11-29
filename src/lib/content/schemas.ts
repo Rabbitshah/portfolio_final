@@ -6,7 +6,7 @@ import type { Highlight } from "@content/highlights";
 import type { LogEntry } from "@content/log";
 import type { Note } from "@content/notes";
 import type { Paper } from "@content/papers";
-import type { Project } from "@content/projects";
+import type { InDevelopmentProject, Project } from "@content/projects";
 import type { Site } from "@content/site";
 import type { SkillGroup } from "@content/skills";
 import { z } from "zod";
@@ -169,6 +169,19 @@ export const projectsSchema: z.ZodType<Project[]> = z
   .superRefine((list, ctx) => {
     reportDuplicates(list, ctx, "slug", (project) => project.slug);
     reportDuplicates(list, ctx, "order", (project) => project.order);
+  });
+
+export const inDevelopmentSchema: z.ZodType<InDevelopmentProject[]> = z
+  .array(
+    z.strictObject({
+      slug: z
+        .string()
+        .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Must be lowercase kebab-case"),
+      title: text,
+    }),
+  )
+  .superRefine((list, ctx) => {
+    reportDuplicates(list, ctx, "slug", (project) => project.slug);
   });
 
 export const experienceSchema: z.ZodType<Experience[]> = z

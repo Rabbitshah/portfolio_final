@@ -45,10 +45,14 @@ export const site: Site = {
   name: "Maanav Shah",
   role: "Full-stack engineer",
   eyebrow: "Full-stack engineer · AI-integrated products",
-  headline: "I build products that ship, and systems that hold up.",
+  // TODO(content): draft tagline from plan v2.3 section 3. Confirm or rewrite.
+  headline:
+    "I build full-stack products that are fast, intelligent, and production-ready.",
+  // TODO(content): intro must tie to cars, sports and technology (plan section 3). Rewrite.
   intro:
     "Recent CS graduate from Vadodara. I work across Django, FastAPI and Next.js, from background jobs to the UI, and I've published research on neuroevolution.",
 
+  // TODO(content): about text must tie to cars, sports and technology (plan section 3). Rewrite.
   about: [
     "I finished my B.Tech in Computer Science at Parul University in 2026. I like owning a feature from the API and background jobs to the UI and the Docker setup. Most of my work sits where a normal web app meets AI: document pipelines, LLM chat, and evolutionary algorithms.",
   ],
@@ -78,7 +82,7 @@ export const site: Site = {
 
   availability: {
     open: true,
-    label: "Say hi",
+    label: "say hi",
   },
 
   // Bar navigation (inline at 760px and up).

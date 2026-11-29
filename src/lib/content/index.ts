@@ -12,7 +12,10 @@ import {
 import { log as rawLog } from "@content/log";
 import { note as rawNote } from "@content/notes";
 import { papers as rawPapers } from "@content/papers";
-import { projects as rawProjects } from "@content/projects";
+import {
+  inDevelopment as rawInDevelopment,
+  projects as rawProjects,
+} from "@content/projects";
 import { site as rawSite } from "@content/site";
 import {
   marquee as rawMarquee,
@@ -24,6 +27,7 @@ import {
   derivedHighlightLabelsSchema,
   experienceSchema,
   faqSchema,
+  inDevelopmentSchema,
   logSchema,
   marqueeSchema,
   noteSchema,
@@ -44,7 +48,7 @@ export type { Highlight } from "@content/highlights";
 export type { LogEntry } from "@content/log";
 export type { Note } from "@content/notes";
 export type { Paper } from "@content/papers";
-export type { Project } from "@content/projects";
+export type { InDevelopmentProject, Project } from "@content/projects";
 export type { Site } from "@content/site";
 export type { SkillGroup } from "@content/skills";
 
@@ -54,6 +58,12 @@ export const projects = parseContent(
   "projects",
   projectsSchema,
   rawProjects,
+);
+export const inDevelopment = parseContent(
+  "projects",
+  "inDevelopment",
+  inDevelopmentSchema,
+  rawInDevelopment,
 );
 export const experience = parseContent(
   "experience",

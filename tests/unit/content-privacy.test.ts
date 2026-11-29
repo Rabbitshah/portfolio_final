@@ -16,6 +16,15 @@ const forbidden: [string, RegExp][] = [
   // The PraverseAI project was removed on purpose; it must not creep back in.
   ["PraverseAI", /praverseai/i],
   ["praversetech.com", /praversetech.com/i],
+  ["MediStaff", /medistaff/i],
+  // An international number, or a bare 10-digit Indian mobile number.
+  [
+    "a phone number",
+    /\+\d{1,3}[\s-]?\d{5}[\s-]?\d{5}|\b[6-9]\d{4}[\s-]?\d{5}\b/,
+  ],
+  // Research figures stay out until checked against the paper.
+  ["97%", /\b97\s?%/],
+  ["48 h", /\b48\s?h(ours?)?\b/i],
 ];
 
 it("no file in content/ contains private offer-letter details", () => {

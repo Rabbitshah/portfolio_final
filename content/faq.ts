@@ -11,7 +11,7 @@ export const faq: FaqItem[] = [
     question: "What are you doing now?",
     // TODO(content): confirm wording with employer
     answer:
-      "I'm a Software Development Engineer at Praverse Tech in Vadodara, since July 2026. I work on backend, integrations, testing and deployment.",
+      "I'm a Software Development Engineer at Praverse Tech, since July 2026.",
   },
   {
     question: "What's the best way to reach you?",

@@ -28,11 +28,7 @@ export const papers: Paper[] = [
     role: "Co-author",
     summary:
       "Evolved neural networks for autonomous vehicle navigation in a custom Python and Pygame simulation, then compared the result against deep reinforcement learning.",
-    // TODO(content): confirm 97% and the 8 h vs 48 h training times against the paper's own results.
-    metrics: [
-      { label: "Track completion", value: "97%" },
-      { label: "Faster training than deep RL (8 h vs 48 h)", value: "6×" },
-    ],
+    // TODO(content): result figures stay out until checked against the paper itself.
     // TODO(content): add the IEEE Xplore URL or DOI. Do not guess it.
     doi: undefined,
     url: undefined,

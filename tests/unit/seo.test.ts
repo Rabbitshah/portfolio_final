@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/lib/content";
-import { headlineUnits, headlineWords, splitHeadline } from "@/lib/headline";
 import {
   buildMetadata,
   buildRobots,
@@ -135,46 +134,5 @@ describe("employer details stay out of metadata, Open Graph and JSON-LD", () => 
     expect(serializeJsonLd({ name: "</script><b>" })).not.toContain(
       "</script>",
     );
-  });
-});
-
-describe("headline helpers", () => {
-  it("splitHeadline runs concatenate back to the exact headline", () => {
-    const runs = splitHeadline(site.headline);
-    expect(runs.map((run) => run.text).join("")).toBe(site.headline);
-    expect(runs.filter((run) => run.emphasized).map((run) => run.text)).toEqual(
-      ["ship", "hold up."],
-    );
-  });
-
-  it("headlineWords marks the emphasized words", () => {
-    const words = headlineWords(site.headline);
-    expect(words.map((entry) => entry.word).join(" ")).toBe(site.headline);
-    expect(
-      words.filter((entry) => entry.emphasized).map((entry) => entry.word),
-    ).toEqual(["ship,", "hold", "up."]);
-  });
-
-  it("headlineUnits: words joined by a space equal the headline", () => {
-    const units = headlineUnits(site.headline);
-    const words = units.flatMap((unit) =>
-      unit.words.map((word) => word.map((segment) => segment.text).join("")),
-    );
-    expect(words.join(" ")).toBe(site.headline);
-  });
-
-  it('headlineUnits: the comma stays with its word, plain, and "hold up." is one phrase', () => {
-    const units = headlineUnits(site.headline);
-    const ship = units.find((unit) => unit.words[0]?.[0]?.text === "ship");
-    expect(ship?.phrase).toBe(false);
-    expect(ship?.words[0]).toEqual([
-      { text: "ship", emphasized: true },
-      { text: ",", emphasized: false },
-    ]);
-    const phrase = units.find((unit) => unit.phrase);
-    expect(
-      phrase?.words.map((word) => word.map((segment) => segment.text).join("")),
-    ).toEqual(["hold", "up."]);
-    expect(units.filter((unit) => unit.phrase)).toHaveLength(1);
   });
 });

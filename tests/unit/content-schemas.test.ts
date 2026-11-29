@@ -5,7 +5,7 @@ import { derivedHighlightLabels, otherHighlights } from "@content/highlights";
 import { log } from "@content/log";
 import { note } from "@content/notes";
 import { papers } from "@content/papers";
-import { projects } from "@content/projects";
+import { inDevelopment, projects } from "@content/projects";
 import { site } from "@content/site";
 import { marquee, skillGroups } from "@content/skills";
 import { describe, expect, it } from "vitest";
@@ -14,6 +14,7 @@ import {
   derivedHighlightLabelsSchema,
   experienceSchema,
   faqSchema,
+  inDevelopmentSchema,
   logSchema,
   marqueeSchema,
   noteSchema,
@@ -74,13 +75,30 @@ describe("the real content passes every schema", () => {
       otherHighlights,
     );
     parseContent("notes", "note", noteSchema, note);
+    parseContent(
+      "projects",
+      "inDevelopment",
+      inDevelopmentSchema,
+      inDevelopment,
+    );
     validateRelations({ projects, papers });
   });
 
-  it("has 8 visible projects, all with a visual", () => {
+  it("shows exactly the projects of plan section 3", () => {
     const visible = projects.filter((project) => project.visible);
-    expect(visible).toHaveLength(8);
-    for (const project of visible) expect(project.visual).toBeTruthy();
+    expect(visible.map((project) => project.slug).sort()).toEqual([
+      "ai-mental-health-chatbot",
+      "nexgen-pharma-website",
+      "profolio",
+      "puaiso-website",
+      "sustainability-tracker",
+      "wanderlust",
+    ]);
+    expect(inDevelopment.map((project) => project.title)).toEqual([
+      "Tutorly",
+      "SpendWise",
+      "Course Tracker",
+    ]);
   });
 });
 

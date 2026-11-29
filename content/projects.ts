@@ -75,7 +75,7 @@ export const projects: Project[] = [
     window: "study-tracker.app",
     period: "2025–26",
     status: "shipped",
-    visible: true,
+    visible: false, // Not in the shown list of plan v2.3 section 3.
     order: 3,
     short:
       "Exam-prep dashboard with a backlog system. Missed minutes roll into future targets, capped at 2× a day.",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
     window: "mindcraft.app",
     period: "2025",
     status: "shipped",
-    visible: true,
+    visible: false, // Not in the shown list of plan v2.3 section 3.
     order: 5,
     short:
       "Course marketplace with learner and instructor roles, a cart with promo codes, and a lesson player.",
@@ -248,44 +248,24 @@ export const projects: Project[] = [
     media: { src: "/assets/puaiso.png", alt: "PUAISO official website" },
     links: {},
   },
-
-  // ---- Hidden by default. They are off-target for full-stack / AI roles and both were unfinished or course work. ----
-  {
-    slug: "2d-platformer",
-    title: "2D Platformer Game",
-    subtitle: "Classic platformer",
-    window: "platformer.exe",
-    status: "in-progress",
-    visible: false, // Unfinished, and the old file used a placeholder image. Show it only when it is playable.
-    order: 10,
-    short:
-      "Classic 2D platformer in C# and Unity with custom physics, level design and character animation.",
-    deep: "Classic 2D platformer built with C# and Unity, featuring custom physics, level design and character animations. Under development.",
-    features: [],
-    stack: ["C#", "Unity"],
-    visual: "image",
-    links: {},
-  },
-  {
-    slug: "2d-shooter",
-    title: "2D Shooter Game",
-    subtitle: "Unity action game",
-    window: "shooter.exe",
-    status: "shipped",
-    visible: false,
-    order: 11,
-    // TODO(content): your resume lists the Coursera course "Game Design and Development 1: 2D Shooter". If this game came from that course, label it "Course project" honestly.
-    short:
-      "2D shooter in C# and Unity with custom gameplay mechanics, enemy AI and modular game states.",
-    deep: "Developed with C# and Unity: custom gameplay mechanics, dynamic enemy AI and modular game states.",
-    features: [],
-    stack: ["Unity", "C#", "WebGL", "Game Design"],
-    visual: "image",
-    media: { src: "/assets/shooter.png", alt: "2D shooter game screenshot" },
-    links: {},
-  },
 ];
 
 export const visibleProjects = projects
   .filter((p) => p.visible)
   .sort((a, b) => a.order - b.order);
+
+// In development (plan v2.3 section 3). The Work gallery shows these as muted cards later.
+// Only the names are known, so they are kept apart from `projects`.
+export interface InDevelopmentProject {
+  slug: string;
+  title: string;
+}
+
+export const inDevelopment: InDevelopmentProject[] = [
+  // TODO(content): Tutorly needs a one-line description, stack and links.
+  { slug: "tutorly", title: "Tutorly" },
+  // TODO(content): SpendWise needs a one-line description, stack and links.
+  { slug: "spendwise", title: "SpendWise" },
+  // TODO(content): Course Tracker needs a one-line description, stack and links.
+  { slug: "course-tracker", title: "Course Tracker" },
+];
