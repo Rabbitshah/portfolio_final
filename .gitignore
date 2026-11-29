@@ -50,3 +50,5 @@ next-env.d.ts
 # review artifacts (never committed)
 /.review/
 /_review.zip
+.claude-review/
+handoff.md

@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Maanav Shah's personal portfolio site — a full-stack [Next.js](https://nextjs.org) app (originally bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app)) with Hero, About, Work, Experience, Research, Highlights, Log, FAQ, and Contact sections.
 
 ## Getting Started
 

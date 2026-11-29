@@ -1,0 +1,17 @@
+pre-commit:
+  commands:
+    gitleaks:
+      glob: "*"
+      run: gitleaks protect --staged --redact -v
+    knip:
+      run: npx knip || true
+      fail_text: "knip found issues (warning only)"
+    jscpd:
+      run: npx jscpd . --ignore "node_modules/**,.next/**,.git/**" || true
+      fail_text: "jscpd found duplicates (warning only)"
+
+pre-push:
+  commands:
+    osv-scanner:
+      run: osv-scanner scan source -r . || true
+      fail_text: "osv-scanner found vulnerabilities (warning only)"
