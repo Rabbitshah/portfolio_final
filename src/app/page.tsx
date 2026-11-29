@@ -15,7 +15,9 @@ export default function Home() {
       />
       <main id="top" className="mx-auto max-w-[688px] px-6 py-16">
         <header className="mb-10 flex items-center justify-between gap-4 border-b border-line pb-6">
-          <h1 className="text-5xl font-bold tracking-tight">{site.name}</h1>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            {site.name}
+          </h1>
           <ThemeToggle />
         </header>
         <section id="contact" aria-label="Contact">
